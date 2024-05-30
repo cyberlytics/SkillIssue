@@ -1,3 +1,4 @@
+//This imports express and others + run the node app on the port ${PORT}     noe
 import express from "express";
 import cors from "cors";
 import records from "./routes/record.js";
