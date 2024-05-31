@@ -1,16 +1,18 @@
-//This imports express and others + run the node app on the port ${PORT}     noe
-import express from "express";
-import cors from "cors";
-import records from "./routes/record.js";
+import express from 'express';
+import { createServer } from 'http';
+import { Server } from 'socket.io';
+import setupSocket from './socketManager.js'; // Adjust the path if needed
+
+const app = express();
+const server = createServer(app);
+const io = new Server(server, {
+  cors: {
+    origin: "*",
+  }
+});
+
+// Setup socket management
+setupSocket(io);
 
 const PORT = process.env.PORT || 5050;
-const app = express();
-
-app.use(cors());
-app.use(express.json());
-app.use("/record", records);
-
-// start the Express server
-app.listen(PORT, () => {
-    console.log(`Server listening on port ${PORT}`);
-});
+server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
