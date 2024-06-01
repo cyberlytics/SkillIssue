@@ -26,7 +26,7 @@ function Aim() {
 
     return (
         <div className="layout">
-            <h1 className="timer">Hier würde der Timer stehen</h1>
+            <h1 className="timer">Hier würde der Timer stehen!</h1>
             <p>Random Number 1 (left): {numbers.number1}px</p>
             <p>Random Number 2 (top): {numbers.number2}px</p>
             <div className="map">
