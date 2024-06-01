@@ -1,0 +1,12 @@
+.map {
+    width: 900px;
+    height: 600px;
+    background-color: white;
+}
+
+.target {
+    width: 25px;
+    height: 25px;
+    background-color: red;
+    border-radius: 50%;
+}
