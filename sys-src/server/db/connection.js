@@ -25,3 +25,5 @@ try {
 let db = client.db("employees");
 
 export default db;
+
+//test comment to try to ignore annoying .idea folder
