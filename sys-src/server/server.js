@@ -1,7 +1,7 @@
 import express from 'express';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
-import setupSocket from './socketManager.js'; // Adjust the path if needed
+import setupSocket from './socketManager.js';
 
 const app = express();
 const server = createServer(app);
