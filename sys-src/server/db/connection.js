@@ -22,7 +22,7 @@ try {
     console.error(err);
 }
 
-let db = client.db("employees");
+let db = client.db("sample_airbnb");
 
 export default db;
 
