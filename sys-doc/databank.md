@@ -11,6 +11,6 @@ classDiagram
         wins : integer
         losses : integer
         User : $ref
-    }
-    Ranking "*" --* "1" User 
+    } 
+    User "1" *-- "2" Ranking
 ```
