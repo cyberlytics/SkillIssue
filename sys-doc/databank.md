@@ -15,5 +15,5 @@ classDiagram
         User : $ref
     }
 
-    Ranking "2" -- "1" User 
+    Ranking "*" --* "1" User 
 ```
