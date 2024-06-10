@@ -8,6 +8,7 @@ function App() {
       <div className="App">
           <p>Test Text</p>
           <Aim  />
+          <Aim />
       </div>
     </>
 
