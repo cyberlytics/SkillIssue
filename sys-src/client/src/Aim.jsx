@@ -3,7 +3,7 @@ import Timer from './Timer.jsx'
 import {useEffect, useState} from "react";
 
 function Aim() {
-    // State to hold the random numbers
+    //Target Anzahl und Position
     const maxTargetCount = 10;
     const [numbers, setNumbers] = useState({ number1: 0, number2: 0, counter: -1 });
 
@@ -12,7 +12,7 @@ function Aim() {
     const [startTime, setStartTime] = useState(null);
     const [stopTime, setStopTime] = useState(null);
 
-    // Function to generate two random numbers between 30 and 870
+    // Random Position mit max werten
     const generateRandomNumbers = (currentCounter) => {
         const max1 = 875;
         const max2 = 575;
@@ -25,18 +25,19 @@ function Aim() {
         }
     };
 
-    // Generate random numbers once when the component mounts
+    // Random Pos am Anfang
     useEffect(() => {
         setNumbers(generateRandomNumbers(-1));
     }, []);
 
-
+    // OnClick neue Position
     const handleClick = () => {
         if (!startTime) {
             setStartTime(Date.now());
         }
         setNumbers((prevNumbers) => {
             const newNumbers = generateRandomNumbers(prevNumbers.counter);
+            //Timer Stoppen
             if (newNumbers.counter === maxTargetCount) {
                 setStopTime(Date.now());
             }

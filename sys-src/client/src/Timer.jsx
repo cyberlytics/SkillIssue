@@ -20,7 +20,7 @@ function Timer({ start, stop }) {
             }
 
         }
-        // Cleanup interval on component unmount
+        // Interval cleanup
         return () => {
             if (intervalId) clearInterval(intervalId);
         };
@@ -28,9 +28,10 @@ function Timer({ start, stop }) {
 
     const formatTime = (time) => {
         const totalSeconds = Math.floor(time / 1000);
+        const totalMilliseconds = time % 1000;
         const minutes = Math.floor(totalSeconds / 60);
         const seconds = totalSeconds % 60;
-        return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}.${totalMilliseconds}`;
     };
 
     return (
