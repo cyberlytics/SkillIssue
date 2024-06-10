@@ -1,0 +1,80 @@
+const setupSocket = (io) => {
+  const lobbies = {};
+
+  const updateClients = (lobbyId) => {
+    if (lobbies[lobbyId]) {
+      const clients = lobbies[lobbyId].map((socketId) => io.sockets.sockets.get(socketId).id);
+      io.to(lobbyId).emit('updateClients', clients);
+    }
+  };
+
+  const startGame = (lobbyId) => {
+    const gameState = { status: 'started', players: lobbies[lobbyId] };
+    io.to(lobbyId).emit('gameState', gameState);
+  };
+
+  io.on('connection', (socket) => {
+    console.log('A user connected', socket.id);
+
+    socket.on('createLobby', (lobbyId) => {
+      if (!lobbies[lobbyId]) {
+        lobbies[lobbyId] = [socket.id];
+        socket.join(lobbyId);
+        console.log(`Lobby created with ID: ${lobbyId}`);
+        socket.emit('lobbyCreated', lobbyId);
+        updateClients(lobbyId);
+      } else {
+        console.log(`Lobby ID ${lobbyId} already exists`);
+      }
+    });
+
+    socket.on('joinLobby', (lobbyId) => {
+      const lobby = lobbies[lobbyId];
+      if (lobby && lobby.length < 2) {
+        lobby.push(socket.id);
+        socket.join(lobbyId);
+        console.log(`User ${socket.id} joined lobby ${lobbyId}`);
+        io.to(lobbyId).emit('lobbyJoined', lobbyId);
+        updateClients(lobbyId);
+      } else if (!lobby) {
+        console.log(`Lobby ID ${lobbyId} does not exist`);
+      } else {
+        socket.emit('lobbyFull', lobbyId);
+      }
+    });
+
+    socket.on('getClients', (lobbyId) => {
+      updateClients(lobbyId);
+    });
+
+    socket.on('startGame', (lobbyId) => {
+      if (lobbies[lobbyId] && lobbies[lobbyId].length === 2) {
+        startGame(lobbyId);
+        console.log('Game started')
+      } else {
+        console.log(`Cannot start game in lobby ${lobbyId} - not exactly 2 players`);
+      }
+    });
+
+    socket.on('disconnect', () => {
+      console.log('A user disconnected', socket.id);
+      // Clean up the lobby if a user disconnects
+      for (const [lobbyId, players] of Object.entries(lobbies)) {
+        const index = players.indexOf(socket.id);
+        if (index !== -1) {
+          players.splice(index, 1);
+          socket.leave(lobbyId);
+          if (players.length === 0) {
+            delete lobbies[lobbyId];
+            console.log(`Lobby ${lobbyId} deleted`);
+          } else {
+            updateClients(lobbyId);
+          }
+        }
+      }
+    });
+  });
+};
+
+export default setupSocket;
+  
