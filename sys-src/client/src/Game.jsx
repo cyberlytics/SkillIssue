@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import Aim from './Aim.jsx'
 
 const Game = ({ socket, lobbyId }) => {
     const [gameState, setGameState] = useState(null); // State to hold the game state
@@ -19,7 +20,7 @@ const Game = ({ socket, lobbyId }) => {
         <div>
             <h1>Game Lobby: {lobbyId}</h1>
             <div>
-                <p>Insert Game here</p>
+                <Aim    />
             </div>
         </div>
     );
