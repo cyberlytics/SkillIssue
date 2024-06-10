@@ -1,0 +1,119 @@
+openapi: 3.0.3
+info:
+  title: SkillIssue API
+  description: |-
+    I don't know yet, what objects should be saved in our DB, but I will try my best :]
+    - Ranking Board ( like Top500 ) 2x for each different game with place, accuracy, playtime etc.
+    - Users with #PlayerIDs, Alias & possibly IP or Region & ?cookies saved Users?
+    - Lobbys with their #LobbyIDs, Lobby-Name, Invite-Codes, Lobby-password, List of all Lobbys, Lobby-Rules & Players within that Lobby
+  contact:
+    email: d.reichert@oth-aw.de
+  version: 1.0.11
+servers:     
+  - url: https://git.oth-aw.de/802b/bcn-2024ss-teamcyan-placeholder
+tags:
+  - name: ranking
+    description: List of Ranking
+    externalDocs:
+      description: Our Rankingboard
+      url: https://git.oth-aw.de/802b/bcn-2024ss-teamcyan-placeholder  
+  - name: user
+    description: Operations about user
+  - name: lobby
+    description: Operations about lobby
+    
+paths:
+  /ranking:
+    get:
+      tags:
+        - ranking
+      summary: Get the whole Ranking Leaderboard
+      description: Get the whole Leadeboard from specific game
+      parameters:
+        - name: TopXPlayers
+          in: query
+          description: A list for the topXXX players
+          required: false 
+          schema:
+            type: integer 
+            default: 500
+            enum:
+              - 100
+              - 500
+              - 1000
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Ranking'          
+            application/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Ranking'
+        '400':
+          description: Invalid status value
+          
+  /user:
+    get:
+      tags:
+        - user
+      summary: Find User by ID
+      description: Get a specific User 
+      operationId: getUserById
+      parameters:
+        - name: playerId
+          in: query
+          description: Data of the specific User
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'          
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Invalid ID supplied
+
+      
+components:
+  schemas:
+    User:
+      type: object
+      required:
+        - alias
+      properties:
+        id:
+          type: integer
+          format: int64
+        alias:
+          type: string
+          example: myAlias
+        region:
+          type: string
+          example: Europe
+    Ranking:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        wins:
+          type: integer
+        losses:
+          type: integer
+        User:
+          $ref: "#/components/schemas/User/properties/id"
+        
+ 
