@@ -1,5 +1,6 @@
 const setupSocket = (io) => {
   const lobbies = {};
+  const lobbyPatterns = {};
 
   const updateClients = (lobbyId) => {
     if (lobbies[lobbyId]) {
@@ -11,6 +12,20 @@ const setupSocket = (io) => {
   const startGame = (lobbyId) => {
     const gameState = { status: 'started', players: lobbies[lobbyId] };
     io.to(lobbyId).emit('gameState', gameState);
+  };
+
+
+
+  const generateRandomPositions = (maxTargetCount) => {
+    const positions = [];
+    const max1 = 875;
+    const max2 = 575;
+    for (let i = 0; i < maxTargetCount; i++) {
+      const number1 = Math.floor(Math.random() * max1);
+      const number2 = Math.floor(Math.random() * max2);
+      positions.push({ number1, number2 });
+    }
+    return positions;
   };
 
   io.on('connection', (socket) => {
@@ -47,8 +62,16 @@ const setupSocket = (io) => {
       updateClients(lobbyId);
     });
 
+    socket.on('getPattern', (lobbyId) => {
+        io.to(lobbyId).emit('setPattern', lobbyPatterns[lobbyId]);
+    });
+
     socket.on('startGame', (lobbyId) => {
       if (lobbies[lobbyId] && lobbies[lobbyId].length === 2) {
+        if (!lobbyPatterns[lobbyId]) {
+          const positions = generateRandomPositions(10);
+          lobbyPatterns[lobbyId] = positions;
+        }
         startGame(lobbyId);
         console.log('Game started')
       } else {
@@ -77,4 +100,3 @@ const setupSocket = (io) => {
 };
 
 export default setupSocket;
-  

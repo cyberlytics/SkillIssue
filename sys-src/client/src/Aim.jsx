@@ -1,47 +1,42 @@
-import './Aim.css'
-import Timer from './Timer.jsx'
-import {useEffect, useState} from "react";
+import React, { useEffect, useState } from 'react';
+import './Aim.css';
+import Timer from './Timer';
 
-function Aim() {
-    //Target Anzahl und Position
+
+const Aim = ({ socket, lobbyId }) => {
     const maxTargetCount = 10;
     const [numbers, setNumbers] = useState({ number1: 0, number2: 0, counter: -1 });
-
-
-    //Timer
     const [startTime, setStartTime] = useState(null);
     const [stopTime, setStopTime] = useState(null);
+    const [positions, setPositions] = useState([]); // State to hold the target positions
 
-    // Random Position mit max werten
-    const generateRandomNumbers = (currentCounter) => {
-        const max1 = 875;
-        const max2 = 575;
-        if (currentCounter < maxTargetCount) {
-            const number1 = Math.floor(Math.random() * max1);
-            const number2 = Math.floor(Math.random() * max2);
-            return { number1, number2, counter: currentCounter + 1};
-        } else {
-            return {number1: 0, number2: 0, counter: currentCounter};
-        }
-    };
-
-    // Random Pos am Anfang
     useEffect(() => {
-        setNumbers(generateRandomNumbers(-1));
-    }, []);
+        const handleSetPattern = (positionsServer) => {
+            setPositions(positionsServer);
+            console.log('pattern generated', positionsServer);
+            setNumbers({ ...positionsServer[0], counter: 0 });
+        };
 
-    // OnClick neue Position
+        socket.on('setPattern', handleSetPattern);
+        socket.emit('getPattern', lobbyId);
+
+        return () => {
+            socket.off('setPattern', handleSetPattern);
+        };
+    }, [socket, lobbyId]);
+
     const handleClick = () => {
         if (!startTime) {
             setStartTime(Date.now());
         }
         setNumbers((prevNumbers) => {
-            const newNumbers = generateRandomNumbers(prevNumbers.counter);
-            //Timer Stoppen
-            if (newNumbers.counter === maxTargetCount) {
+            const newCounter = prevNumbers.counter + 1;
+            if (newCounter < maxTargetCount) {
+                return { ...positions[newCounter], counter: newCounter };
+            } else {
                 setStopTime(Date.now());
+                return { ...prevNumbers, counter: newCounter };
             }
-            return newNumbers;
         });
     };
 
@@ -65,6 +60,6 @@ function Aim() {
             </div>
         </div>
     );
-}
+};
 
 export default Aim;
