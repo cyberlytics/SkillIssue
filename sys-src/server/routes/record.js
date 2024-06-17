@@ -228,7 +228,7 @@ router.post("/ranks", async(req, res) =>{
 // PATCH Ranking ( USE CASE: Spieler steigt auf oder sinkt im Rang)
 // MUSS IM FRONTEND NOCH SEHR STARK BEARBEITET WERDEN, DA ES MIND. 2 SPIELER BETRIFFT!
 // EVTL 2 SPIELER IM RANG WECHSELN UND DANN SORTIERVERFAHREN?
-router.patch("/rankings/:id", async(req,res)=> {
+router.patch("/ranks/:id", async(req,res)=> {
 
     try {
         const query = { _id: new ObjectId(req.params.id) };
@@ -269,6 +269,8 @@ router.patch("/rankings/:id", async(req,res)=> {
 
 
 ///////////////////////////////////////////////////// GAME_SETTINGS ///////////////////////////////////////////////////// 
+
+//HIER WEITER MACHEN!!
 
 //get ALL GAME_SETTINGS ( USE CASE: FALLS IM FRONTEND DIE RÄNGE DURCH ITERIERT WERDEN MÜSSEN )
 router.get("/ranks", async (req, res) =>{
