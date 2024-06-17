@@ -2,10 +2,10 @@
 import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema ({
-    alias: { type: String, required: true },
-    region: { type: String, required: true },
+    alias: { type: String, default:"NewPlayer", required: true },
+    region: { type: String,enum: ["North America","South America", "Australia", "Europe", "Asia", "Africa", "Antarctica"], required: true },
     ip: { type: String, required: true },
-    color: { type: String, required: true}
+    color: { type: String, default:"Red", required: true}
 });
 
 const User = mongoose.model('User', userSchema);

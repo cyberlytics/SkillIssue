@@ -8,7 +8,9 @@ import { ObjectId } from "mongodb";
 
 // Importieren von Schemas, damit wichtiger Inhalt angegeben werden muss, bevor Field in DB gespeichert wird
 import User from '../schemas/user.js'; 
-import Ranking from '../models/ranking.js';
+import Ranking from '../schemas/ranking.js';
+//import Settings from '../schemas/settings.js'; 
+//import History from '../schemas/personal_history.js'; 
 
 // router von express wirkt als MiddleWare und übernimmt Kontrolle von Requests
 // Request im Localhost -> bsp hier: localhost:5050/record/users 
@@ -99,7 +101,7 @@ router.delete("/users/:id", async(req, res) =>{
 
 });
 
-// PATCH Alias || Color from existing user ( USE CASE: Spieler ändert seinen Alias ODER Farbe, aber nicht beides!)
+// PATCH Alias || Color from existing user ( USE CASE: Spieler ändert seinen Alias ODER Farbe, aber nicht beides! )
 router.patch("/users/:id", async(req,res)=> {
 
     const updates={};
@@ -136,6 +138,23 @@ router.patch("/users/:id", async(req,res)=> {
 
 ///////////////////////////////////////////////////// RANKINGS ///////////////////////////////////////////////////// 
 
+//get ALL RANKINGS ( USE CASE: FALLS IM FRONTEND DIE RÄNGE DURCH ITERIERT WERDEN MÜSSEN )
+router.get("/ranks", async (req, res) =>{
+
+    let ranks=[]
+
+    db.collection("rankings")
+        .find()
+        .sort({ place: 1 })
+        .forEach(rank => ranks.push(rank))
+        .then(() =>{
+            res.status(200).send(ranks)
+        })
+        .catch(() => { 
+            res.status(500).send({error: "Could not fetch the users."})
+        })
+});
+
 //get ALL RANKINGS !!MIT PAGINATION!! ( USE CASE: Anzeigen der Ranks im Leaderboard)
 //bsp: localhost:5050/record/ranks?p=0 für die Top 10 ranks.
 //      localhost:5050/record/ranks?p=1 für die plätze 11-20
@@ -161,7 +180,7 @@ router.get("/ranks", async (req, res) =>{
         })
 });
 
-//get Rank, für einen bestimmten Spieler ( USE CASE: Rank für einen bestimmten Spieler anzeigen )
+//get Rank, für einen bestimmten Spieler ( USE CASE: Rank für einen bestimmten Spieler anzeigen, bsp. Nach seinem Namen in der Lobby )
 router.get("/ranks/:users_id", async(req, res) =>{
 
     if(ObjectId.isValid(req.params.users_id)){
@@ -178,6 +197,96 @@ router.get("/ranks/:users_id", async(req, res) =>{
         res.status(500).send("Not a valid user id")
     }
 });
+
+// CREATE new place #Num ( USE CASE: Spieler bekommt neuen Platz in der RangListe )
+router.post("/ranks", async(req, res) =>{
+
+    try { 
+        let new_rank = new Ranking ({
+            users_id: req.body.users_id,
+            users_region: req.body.users_region ,
+            place: req.body.place,
+            games: req.body.games,
+            wins: req.body.wins,
+            winrate: req.body.winrate 
+        });
+
+    db.collection("rankings")
+        .insertOne(new_rank)
+        .then(result => {
+            res.status(201).send(result)
+        })
+        .catch(err =>{
+            res.status(500).send("Could not create a new Rank")
+        })} 
+        catch (err) {
+            console.error(err);
+            res.status(500).send("Error adding Rank");
+        }
+});
+
+// PATCH Ranking ( USE CASE: Spieler steigt auf oder sinkt im Rang)
+// MUSS IM FRONTEND NOCH SEHR STARK BEARBEITET WERDEN, DA ES MIND. 2 SPIELER BETRIFFT!
+// EVTL 2 SPIELER IM RANG WECHSELN UND DANN SORTIERVERFAHREN?
+router.patch("/rankings/:id", async(req,res)=> {
+
+    try {
+        const query = { _id: new ObjectId(req.params.id) };
+        const updates = {
+            $set: {
+                users_id: req.body.users_id,
+                users_region: req.body.users_region, 
+                games: req.body.games,
+                wins: req.body.wins,
+                winrate: req.body.winrate 
+            },
+        };
+
+    if(ObjectId.isValid(req.params.id)){
+
+        db.collection("rankings")
+            .updateOne(query, updates)
+            .then(result =>{
+                res.status(200).send(result)
+            })
+            .catch(err =>{
+                res.status(500).send("error: Could not update the rank")
+            })
+        } else{
+            res.status(500).send("Not a valid ranking id")
+        }}
+        catch (err) {
+            console.error(err);
+            res.status(500).send("Error updating Ranks");
+        }
+        
+});
+
+// EVTL NOCH: 
+//DELETE ALL RANKS ( USE CASE: ES GIBT SEASONS (3 Monate) UND JEDE SEASON GIBT ES EIN RANK RESET )
+// --> ES KOMMT NICHT DAZU, DASS DIE DB VOLL IST + SPIELER HABEN EINE MOTIVATION DAS SPIEL ZU STARTEN UM SICH ERNEUT UM DEN RANG ZU KAMPFEN
+// ABER BIS JETZT KEIN DELETE!
+
+
+///////////////////////////////////////////////////// GAME_SETTINGS ///////////////////////////////////////////////////// 
+
+//get ALL GAME_SETTINGS ( USE CASE: FALLS IM FRONTEND DIE RÄNGE DURCH ITERIERT WERDEN MÜSSEN )
+router.get("/ranks", async (req, res) =>{
+
+    let ranks=[]
+
+    db.collection("rankings")
+        .find()
+        .sort({ place: 1 })
+        .forEach(rank => ranks.push(rank))
+        .then(() =>{
+            res.status(200).send(ranks)
+        })
+        .catch(() => { 
+            res.status(500).send({error: "Could not fetch the users."})
+        })
+});
+
 
 // CREATE new user ( USE CASE: Neuer Spieler ohne Token betritt unsere Seite und gibt Alias ein )
 router.post("/users", async(req, res) =>{
@@ -252,5 +361,7 @@ router.patch("/users/:id", async(req,res)=> {
         }
         
 });
+
+///////////////////////////////////////////////////// USER_HISTORY ///////////////////////////////////////////////////// 
 
 export default router;
