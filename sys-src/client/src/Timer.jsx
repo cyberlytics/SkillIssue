@@ -35,7 +35,7 @@ function Timer({ start, stop }) {
     };
 
     return (
-        <h1 className="timer">Timer: {formatTime(elapsedTime)}</h1>
+        <p className="details">{formatTime(elapsedTime)}</p>
     );
 }
 

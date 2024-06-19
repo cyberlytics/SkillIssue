@@ -12,6 +12,8 @@ const Aim = ({ socket, lobbyId }) => {
     const [winner, setWinner] = useState(null);
     const [countdown, setCountdown] = useState(5);
     const [gameStarted, setGameStarted] = useState(false);
+    const [totalClicks, setTotalClicks] = useState(0);
+    const [hits, setHits] = useState(0);
 
     useEffect(() => {
         const handleSetPattern = (positionsServer) => {
@@ -26,6 +28,7 @@ const Aim = ({ socket, lobbyId }) => {
         const handleGiveWin = (winnerId) => {
             setWinner(winnerId);
             setStopTime(Date.now());
+            setGameStarted(false);
         };
 
         socket.on('giveWin', handleGiveWin);
@@ -58,41 +61,53 @@ const Aim = ({ socket, lobbyId }) => {
         if (!startTime) {
             setStartTime(Date.now());
         }
+
+        if (!gameStarted) return; // Prevent clicks before the game starts
+
+        setTotalClicks(prev => prev + 1); // Increment total clicks
+
         setNumbers((prevNumbers) => {
             const newCounter = prevNumbers.counter + 1;
             if (newCounter < maxTargetCount) {
+                setHits(prev => prev + 1); // Increment hits for target clicks
                 return { ...positions[newCounter], counter: newCounter };
             } else {
                 setStopTime(Date.now());
                 if (winner === null) {
                     sendWin(socket.id);
                 }
+                setHits(prev => prev + 1); // Increment hits for target clicks
                 return { ...prevNumbers, counter: newCounter };
             }
         });
+    };
+
+    const handleMapClick = () => {
+        if (!gameStarted) return; // Prevent clicks before the game starts
+        setTotalClicks(prev => prev + 1); // Increment total clicks for map clicks
     };
 
     const sendWin = () => {
         socket.emit('sendWinner', lobbyId, socket.id);
     }
 
+    const accuracy = totalClicks > 0 ? ((hits / totalClicks) * 100).toFixed(2) : 0;
+
     return (
         <div className="layout">
-            {winner && <p
-                style={{
-                    fontSize: '40px',
-                    fontWeight: 'bold',
-                    color: 'red'
-                }}
-            >{winner} won!</p>}
-            <Timer start={startTime} stop={stopTime} />
-            <p>Random Number 1 (left): {numbers.number1}px</p>
-            <p>Random Number 2 (top): {numbers.number2}px</p>
-            <p>Counter: {numbers.counter}</p>
+            {winner && <p className='winner'>{winner} won!</p>}
+            <div className='overlayWrapper'>
+                <Timer start={startTime} stop={stopTime} />
+                <p className='details'>{numbers.counter} Hits</p>
+                <p className='details'>Accuracy: {accuracy}%</p>
+            </div>
             {countdown > 0 ? (
-                <p>Game starts in: {countdown} seconds</p>
+                <p style={{
+                    fontSize: '30px'
+                }}>
+                    Game starts in: {countdown} seconds</p>
             ) : (
-                <div className="map">
+                <div className="map" onClick={handleMapClick}>
                     <div
                         className="target"
                         style={{

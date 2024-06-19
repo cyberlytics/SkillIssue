@@ -5,8 +5,29 @@
 }
 
 .target {
-    width: 25px;
-    height: 25px;
-    background-color: red;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle at 30% 30%, #ffdddd, #cc0000);
     border-radius: 50%;
+    border: 1px solid gray;
+    box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.5),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.overlayWrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    
+}
+
+.details {
+    font-size: 30px !important;
+    margin-bottom: 1%;
+}
+
+.winner {
+    font-size: 40px;
+    color: aqua;
 }
