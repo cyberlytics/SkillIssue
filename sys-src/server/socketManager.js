@@ -96,6 +96,11 @@ const setupSocket = (io) => {
         }
       }
     });
+
+    socket.on('sendWinner', (lobbyId, socketId) => {
+      io.to(lobbyId).emit('giveWin', socketId);
+      console.log(` ${socketId} won`);
+    })
   });
 };
 
