@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import './Aim.css';
 import Timer from './Timer';
 
-
 const Aim = ({ socket, lobbyId }) => {
     const maxTargetCount = 10;
     const [numbers, setNumbers] = useState({ number1: 0, number2: 0, counter: -1 });
@@ -23,7 +22,6 @@ const Aim = ({ socket, lobbyId }) => {
 
         socket.on('setPattern', handleSetPattern);
         socket.emit('getPattern', lobbyId);
-
 
         const handleGiveWin = (winnerId) => {
             setWinner(winnerId);
@@ -74,6 +72,7 @@ const Aim = ({ socket, lobbyId }) => {
             } else {
                 setStopTime(Date.now());
                 if (winner === null) {
+                    console.log('Sending winner:', socket.id);
                     sendWin(socket.id);
                 }
                 setHits(prev => prev + 1);
@@ -88,6 +87,7 @@ const Aim = ({ socket, lobbyId }) => {
     };
 
     const sendWin = () => {
+        console.log('Emitting sendWinner event');
         socket.emit('sendWinner', lobbyId, socket.id);
     }
 
@@ -102,14 +102,14 @@ const Aim = ({ socket, lobbyId }) => {
                 <p className='details'>Accuracy: {accuracy}%</p>
             </div>
             {countdown > 0 ? (
-                <p style={{
-                    fontSize: '30px'
-                }}>
-                    Game starts in: {countdown} seconds</p>
+                <p style={{ fontSize: '30px' }}>
+                    Game starts in: {countdown} seconds
+                </p>
             ) : (
-                <div className="map" onClick={handleMapClick}>
+                <div className="map" data-testid="map" onClick={handleMapClick}>
                     <div
                         className="target"
+                        data-testid="target"
                         style={{
                             left: `${numbers.number1}px`,
                             top: `${numbers.number2}px`,
