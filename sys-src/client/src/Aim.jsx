@@ -39,13 +39,13 @@ const Aim = ({ socket, lobbyId }) => {
             const elapsed = (Date.now() - countdownStartTime) / 1000;
             const remainingTime = Math.max(5 - elapsed, 0);
 
-            setCountdown(remainingTime.toFixed(2)); // Update the countdown timer
+            setCountdown(remainingTime.toFixed(2));
 
             if (remainingTime > 0) {
                 requestAnimationFrame(countdownAnimation);
             } else {
-                setGameStarted(true); // Start the game
-                setStartTime(Date.now()); // Start the game timer
+                setGameStarted(true);
+                setStartTime(Date.now());
             }
         };
 
@@ -62,29 +62,29 @@ const Aim = ({ socket, lobbyId }) => {
             setStartTime(Date.now());
         }
 
-        if (!gameStarted) return; // Prevent clicks before the game starts
+        if (!gameStarted) return;
 
-        setTotalClicks(prev => prev + 1); // Increment total clicks
+        setTotalClicks(prev => prev + 1);
 
         setNumbers((prevNumbers) => {
             const newCounter = prevNumbers.counter + 1;
             if (newCounter < maxTargetCount) {
-                setHits(prev => prev + 1); // Increment hits for target clicks
+                setHits(prev => prev + 1);
                 return { ...positions[newCounter], counter: newCounter };
             } else {
                 setStopTime(Date.now());
                 if (winner === null) {
                     sendWin(socket.id);
                 }
-                setHits(prev => prev + 1); // Increment hits for target clicks
+                setHits(prev => prev + 1);
                 return { ...prevNumbers, counter: newCounter };
             }
         });
     };
 
     const handleMapClick = () => {
-        if (!gameStarted) return; // Prevent clicks before the game starts
-        setTotalClicks(prev => prev + 1); // Increment total clicks for map clicks
+        if (!gameStarted) return;
+        setTotalClicks(prev => prev + 1);
     };
 
     const sendWin = () => {
