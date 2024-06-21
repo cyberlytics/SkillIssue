@@ -27,7 +27,7 @@ const Room = ({ socket, lobbyId, startGame }) => {
 
     return (
         <div>
-            <h1>Room: {lobbyId}</h1>
+            <h1 id='roomId'>Room: {lobbyId}</h1>
             <h2>Connected Clients:</h2>
             <ul>
                 {clients.map((client, index) => (

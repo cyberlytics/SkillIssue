@@ -79,8 +79,9 @@ function Lobbies() {
           placeholder="Enter Lobby ID to create"
           value={createLobbyId}
           onChange={(e) => setCreateLobbyId(e.target.value)}
+          id="createLobbyIdInput"
         />
-        <button onClick={createLobby}>Create Lobby</button>
+        <button onClick={createLobby} id="createLobbyButton">Create Lobby</button>
       </div>
       <div>
         <h1>Join Room</h1>
@@ -89,8 +90,9 @@ function Lobbies() {
           placeholder="Enter Lobby ID to join"
           value={joinLobbyId}
           onChange={(e) => setJoinLobbyId(e.target.value)}
+          id="joinLobbyIdInput"
         />
-        <button onClick={joinLobby}>Join Lobby</button>
+        <button onClick={joinLobby} id="joinLobbyButton">Join Lobby</button>
       </div>
     </>
   ) : view === 'room' ? (
