@@ -20,7 +20,7 @@ const Game = ({ socket, lobbyId }) => {
         <div>
             <h1>Game Lobby: {lobbyId}</h1>
             <div>
-                <Aim    />
+                <Aim socket={socket} lobbyId={lobbyId} />
             </div>
         </div>
     );

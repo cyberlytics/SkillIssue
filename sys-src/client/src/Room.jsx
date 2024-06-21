@@ -37,7 +37,7 @@ const Room = ({ socket, lobbyId, startGame }) => {
             {clients.length < 2 ? (
                 <p>Waiting for another player to join...</p>
             ) : (
-                <button onClick={handleStartGame}>Start Game</button>
+                <button onClick={handleStartGame} >Start Game</button>
             )}
         </div>
     );
