@@ -2,27 +2,27 @@ import React, { useEffect, useState } from 'react';
 
 function Timer({ start, stop }) {
     const [elapsedTime, setElapsedTime] = useState(0);
-    const [intervalId, setIntervalId] = useState(null);
 
     useEffect(() => {
-        if (start && !stop) {
-            if (!intervalId) {
-                const id = setInterval(() => {
-                    setElapsedTime(Date.now() - start);
-                }, 1000);
-                setIntervalId(id);
-            }
-        } else if (stop) {
-            if (intervalId) {
-                clearInterval(intervalId);
-                setIntervalId(null);
-                setElapsedTime(stop - start);
-            }
+        let animationFrameId;
+        let startTimestamp = start;
 
+        const updateTimer = () => {
+            if (startTimestamp && !stop) {
+                setElapsedTime(Date.now() - startTimestamp);
+                animationFrameId = requestAnimationFrame(updateTimer);
+            } else if (stop) {
+                setElapsedTime(stop - startTimestamp);
+            }
+        };
+
+        if (start) {
+            startTimestamp = start;
+            animationFrameId = requestAnimationFrame(updateTimer);
         }
-        // Interval cleanup
+
         return () => {
-            if (intervalId) clearInterval(intervalId);
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
         };
     }, [start, stop]);
 
@@ -35,7 +35,7 @@ function Timer({ start, stop }) {
     };
 
     return (
-        <h1 className="timer">Timer: {formatTime(elapsedTime)}</h1>
+        <p className="details">{formatTime(elapsedTime)}</p>
     );
 }
 
