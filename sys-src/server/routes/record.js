@@ -9,7 +9,8 @@ import { ObjectId } from "mongodb";
 // Importieren von Schemas, damit wichtiger Inhalt angegeben werden muss, bevor Field in DB gespeichert wird
 import User from '../schemas/user.js'; 
 import Ranking from '../schemas/ranking.js';
-//import Settings from '../schemas/settings.js'; 
+// Settings WIRD DOCH NICHT GEBRAUCHT, DA NIEMALS NEUE SETTINGS ERSTELLT WERDEN, ABER VLLT BEIM TESTEN NÖTIG
+//import Settings from '../schemas/settings.js';
 //import History from '../schemas/personal_history.js'; 
 
 // router von express wirkt als MiddleWare und übernimmt Kontrolle von Requests
@@ -35,7 +36,7 @@ router.get("/users", async (req, res) =>{
         })
 });
 
-//get 1 USER by ID (USE CASE: Du möchtest wissen welcher Spieler in der Lobby xyz ist)
+//get 1 USER by ID ( USE CASE: Du möchtest wissen welcher Spieler in der Lobby xyz ist )
 router.get("/users/:id", async(req, res) =>{
 
     if(ObjectId.isValid(req.params.id)){
@@ -101,7 +102,7 @@ router.delete("/users/:id", async(req, res) =>{
 
 });
 
-// PATCH Alias || Color from existing user ( USE CASE: Spieler ändert seinen Alias ODER Farbe, aber nicht beides! )
+// PATCH Alias OR Color from existing user, ABER NICHT BEIDES GLEICHZEITIG ( USE CASE: Spieler ändert seinen Alias ODER Farbe, aber nicht beides! )
 router.patch("/users/:id", async(req,res)=> {
 
     const updates={};
@@ -132,8 +133,7 @@ router.patch("/users/:id", async(req,res)=> {
         catch (err) {
             console.error(err);
             res.status(500).send("Error updating user");
-        }
-        
+        }  
 });
 
 ///////////////////////////////////////////////////// RANKINGS ///////////////////////////////////////////////////// 
@@ -270,38 +270,83 @@ router.patch("/ranks/:id", async(req,res)=> {
 
 ///////////////////////////////////////////////////// GAME_SETTINGS ///////////////////////////////////////////////////// 
 
+//get Ein Objekt von GAME_SETTINGS by id ( USE CASE: Man möchte wissen welche Einstellungen zu den History's gehören )
+//localhost:5050/record/settings/{id}
+router.get("/settings/:id", async (req, res) =>{
+
+    if(ObjectId.isValid(req.params.id)){
+
+        db.collection("game_settings")
+            .findOne({_id: new ObjectId(req.params.id)})
+            .then(doc =>{
+                res.status(200).send(doc)
+            })
+            .catch(err =>{
+                res.status(500).send("error: Could not fetch the Game_Setting")
+            })
+        } else{
+            res.status(500).send("Not a valid Game_Setting id")
+        }
+});
+
+// MEHR USE CASES GIBT ES NICHT FÜR GAME SETTINGS.
+// GAME SETTINGS HAT NUR EINE EIGENE COLLECTION, WEIL WENN WIR ES EMBEDDED
+// IN USER HISTORY SPEICHERN WÜRDEN, ENSTEHE REDUNDANZ DURCH WIEDERHOLTES
+// SPEICHERN VON GLEICHEN INFORMATIONEN. 
+
+///////////////////////////////////////////////////// USER_HISTORY ///////////////////////////////////////////////////// 
+
 //HIER WEITER MACHEN!!
 
-//get ALL GAME_SETTINGS ( USE CASE: FALLS IM FRONTEND DIE RÄNGE DURCH ITERIERT WERDEN MÜSSEN )
-router.get("/ranks", async (req, res) =>{
+//get History (Spielverläufe) von einem bestimmten Spieler
+router.get("/users", async (req, res) =>{
 
-    let ranks=[]
+    let users=[]
 
-    db.collection("rankings")
+    db.collection("users")
         .find()
-        .sort({ place: 1 })
-        .forEach(rank => ranks.push(rank))
+        .sort({ alias: 1 })
+        .forEach(user => users.push(user))
         .then(() =>{
-            res.status(200).send(ranks)
+            res.status(200).send(users)
         })
         .catch(() => { 
             res.status(500).send({error: "Could not fetch the users."})
         })
 });
 
+//get History (Spielverläufe) von einem bestimmten Spieler  && Von einem bestimmte SpielSetting!
+router.get("/history/:id", async(req, res) =>{
+
+    if(ObjectId.isValid(req.params.id)){
+
+    db.collection("users")
+        .findOne({_id: new ObjectId(req.params.id)})
+        .then(doc =>{
+            res.status(200).send(doc)
+        })
+        .catch(err =>{
+            res.status(500).send("error: Could not fetch the user")
+        })
+    } else{
+        res.status(500).send("Not a valid user id")
+    }
+});
 
 // CREATE new user ( USE CASE: Neuer Spieler ohne Token betritt unsere Seite und gibt Alias ein )
 router.post("/users", async(req, res) =>{
 
-    try { // let user=..., um keine falschen Attribute für user zu speichern
-        let user = {
+    try {   // let user=..., um keine falschen Attribute für user zu speichern
+        let new_user =  new User({
+
             alias: req.body.alias,
             region: req.body.region,
             ip: req.body.ip,
-        };
+            color: req.body.color,
+        });
 
     db.collection("users")
-        .insertOne(user)
+        .insertOne(new_user)
         .then(result => {
             res.status(201).send(result)
         })
@@ -317,6 +362,7 @@ router.post("/users", async(req, res) =>{
 // DELETE existing USER ( USE CASE: Spieler-Token existiert nicht mehr )
 router.delete("/users/:id", async(req, res) =>{
 
+    try{
     if(ObjectId.isValid(req.params.id)){
 
         db.collection("users")
@@ -325,25 +371,31 @@ router.delete("/users/:id", async(req, res) =>{
                 res.status(200).send(result)
             })
             .catch(err =>{
-                res.status(500).send("error: Could not delete the user")
+                res.status(500).send("error: Could not find the user")
             })
         } else{
-            res.status(500).send("Not a valid user id")
+            res.status(500).send("error: Not a valid user id")
+        }}catch(err){
+            res.status(500).send("error: Could not delete the user");
         }
 
 });
 
-// PATCH existing user ( USE CASE: Spieler ändert seinen Alias )
+// PATCH Alias OR Color from existing user, ABER NICHT BEIDES GLEICHZEITIG ( USE CASE: Spieler ändert seinen Alias ODER Farbe, aber nicht beides! )
 router.patch("/users/:id", async(req,res)=> {
 
-    try {
-        const query = { _id: new ObjectId(req.params.id) };
-        const updates = {
-            $set: {
-                alias: req.body.alias
-            },
-        };
+    const updates={};
+    const query = { _id: new ObjectId(req.params.id) }
 
+    if (req.body.alias) {
+        updates.$set = { alias: req.body.alias };
+    }
+
+    if (req.body.color) {
+        updates.$set = { color: req.body.color };
+    }
+
+    try {
     if(ObjectId.isValid(req.params.id)){
 
         db.collection("users")
@@ -363,7 +415,5 @@ router.patch("/users/:id", async(req,res)=> {
         }
         
 });
-
-///////////////////////////////////////////////////// USER_HISTORY ///////////////////////////////////////////////////// 
 
 export default router;
