@@ -3,7 +3,10 @@ import { io } from 'socket.io-client'
 import Room from "./Room"
 import Game from "./Game"
 
-const socket = io('http://localhost:5050')
+const socket = io('http://13.51.6.203', {
+  path: '/socket.io',
+  transports: ['websocket', 'polling']
+});
 
 function Lobbies() {
 
