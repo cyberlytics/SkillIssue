@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import './Room.css'
 
 const Room = ({ socket, lobbyId, startGame }) => {
     const [clients, setClients] = useState([]); // State to hold the list of connected clients

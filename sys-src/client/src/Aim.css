@@ -1,7 +1,17 @@
+.layout {
+    display: flex;
+    margin: 0;
+    width: 900px;
+}
+
 .map {
     width: 900px;
+    min-width: 900px;
     height: 600px;
+    min-height: 600px;
     background-color: white;
+    margin: 0 !important;
+    display: block;
 }
 
 .target {
@@ -12,6 +22,7 @@
     border: 1px solid gray;
     box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.5),
     inset 2px 2px 4px rgba(255, 255, 255, 0.5);
+    margin: 0;
 }
 
 .overlayWrapper {
@@ -19,7 +30,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    
+    margin: 0;
 }
 
 .details {
