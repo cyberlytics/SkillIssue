@@ -9,9 +9,7 @@ import { ObjectId } from "mongodb";
 // Importieren von Schemas, damit wichtiger Inhalt angegeben werden muss, bevor Field in DB gespeichert wird
 import User from '../schemas/user.js'; 
 import Ranking from '../schemas/ranking.js';
-// Settings WIRD DOCH NICHT GEBRAUCHT, DA NIEMALS NEUE SETTINGS ERSTELLT WERDEN, ABER VLLT BEIM TESTEN NÖTIG
-//import Settings from '../schemas/settings.js';
-//import History from '../schemas/personal_history.js'; 
+import History from '../schemas/personal_history.js'; 
 
 // router von express wirkt als MiddleWare und übernimmt Kontrolle von Requests
 // Request im Localhost -> bsp hier: localhost:5050/record/users 
@@ -296,57 +294,59 @@ router.get("/settings/:id", async (req, res) =>{
 
 ///////////////////////////////////////////////////// USER_HISTORY ///////////////////////////////////////////////////// 
 
-//HIER WEITER MACHEN!!
-
 //get History (Spielverläufe) von einem bestimmten Spieler
-router.get("/users", async (req, res) =>{
+router.get("/history/:users_id", async(req, res) =>{
 
-    let users=[]
+    if(ObjectId.isValid(req.params.users_id)){
 
-    db.collection("users")
-        .find()
-        .sort({ alias: 1 })
-        .forEach(user => users.push(user))
-        .then(() =>{
-            res.status(200).send(users)
-        })
-        .catch(() => { 
-            res.status(500).send({error: "Could not fetch the users."})
-        })
-});
-
-//get History (Spielverläufe) von einem bestimmten Spieler  && Von einem bestimmte SpielSetting!
-router.get("/history/:id", async(req, res) =>{
-
-    if(ObjectId.isValid(req.params.id)){
-
-    db.collection("users")
-        .findOne({_id: new ObjectId(req.params.id)})
+    db.collection("personal_history")
+        .find({users_id: new ObjectId(req.params.users_id)})
+        .toArray()
         .then(doc =>{
-            res.status(200).send(doc)
+            res.status(200).send(doc)   
         })
         .catch(err =>{
-            res.status(500).send("error: Could not fetch the user")
+            res.status(500).send("error: Could not fetch the personal history of named user")
         })
     } else{
         res.status(500).send("Not a valid user id")
     }
 });
 
-// CREATE new user ( USE CASE: Neuer Spieler ohne Token betritt unsere Seite und gibt Alias ein )
-router.post("/users", async(req, res) =>{
+//get History (Spielverläufe) von einem bestimmten Spieler  && Von einem bestimmte SpielSetting!
+router.get("/history/:users_id/:settings_id", async(req, res) =>{
 
-    try {   // let user=..., um keine falschen Attribute für user zu speichern
-        let new_user =  new User({
+    const { users_id, settings_id } = req.params;
 
-            alias: req.body.alias,
-            region: req.body.region,
-            ip: req.body.ip,
-            color: req.body.color,
+    if (ObjectId.isValid(users_id) && ObjectId.isValid(settings_id)) {
+        db.collection("personal_history")
+            .find({ users_id: new ObjectId(users_id), settings_id: new ObjectId(settings_id) })
+            .toArray()
+            .then(docs => {
+                res.status(200).send(docs);
+            })
+            .catch(err => {
+                res.status(500).send("error: Could not fetch the personal history for the specified user and game setting");
+            });
+    } else{
+        res.status(500).send("Not a valid user id or settings id")
+    }
+});
+
+// CREATE new personal History ( USE CASE: Spieler beendet sein Spiel und personal history wird gespeichert )
+router.post("/history", async(req, res) =>{
+
+    try {   
+        let new_history =  new History({
+            user_id: req.body.user_id,
+            settings_id: req.body.settings_id,
+            accuracy: req.body.accuracy,
+            time: req.body.time,
+            date: req.body.date
         });
 
-    db.collection("users")
-        .insertOne(new_user)
+    db.collection("personal_history")
+        .insertOne(new_history)
         .then(result => {
             res.status(201).send(result)
         })
@@ -355,65 +355,30 @@ router.post("/users", async(req, res) =>{
         })} 
         catch (err) {
             console.error(err);
-            res.status(500).send("Error adding record");
+            res.status(500).send("Error adding history document");
         }
 });
 
-// DELETE existing USER ( USE CASE: Spieler-Token existiert nicht mehr )
-router.delete("/users/:id", async(req, res) =>{
+// DELETE oldest History ( USE CASE: Spieler bestitzt schon 10 Einträge für bestimmte Spiel-Einstellungen  )
+router.delete("/history/:id", async(req, res) =>{
 
     try{
     if(ObjectId.isValid(req.params.id)){
 
-        db.collection("users")
+        db.collection("personal_history")
             .deleteOne({_id: new ObjectId(req.params.id)})
             .then(result =>{
                 res.status(200).send(result)
             })
             .catch(err =>{
-                res.status(500).send("error: Could not find the user")
+                res.status(500).send("error: Could not find the history")
             })
         } else{
-            res.status(500).send("error: Not a valid user id")
+            res.status(500).send("error: Not a valid history id")
         }}catch(err){
-            res.status(500).send("error: Could not delete the user");
+            res.status(500).send("error: Could not delete the history");
         }
 
-});
-
-// PATCH Alias OR Color from existing user, ABER NICHT BEIDES GLEICHZEITIG ( USE CASE: Spieler ändert seinen Alias ODER Farbe, aber nicht beides! )
-router.patch("/users/:id", async(req,res)=> {
-
-    const updates={};
-    const query = { _id: new ObjectId(req.params.id) }
-
-    if (req.body.alias) {
-        updates.$set = { alias: req.body.alias };
-    }
-
-    if (req.body.color) {
-        updates.$set = { color: req.body.color };
-    }
-
-    try {
-    if(ObjectId.isValid(req.params.id)){
-
-        db.collection("users")
-            .updateOne(query, updates)
-            .then(result =>{
-                res.status(200).send(result)
-            })
-            .catch(err =>{
-                res.status(500).send("error: Could not update the user")
-            })
-        } else{
-            res.status(500).send("Not a valid user id")
-        }}
-        catch (err) {
-            console.error(err);
-            res.status(500).send("Error updating user");
-        }
-        
 });
 
 export default router;
