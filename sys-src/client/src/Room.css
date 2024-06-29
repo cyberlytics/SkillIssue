@@ -1,0 +1,22 @@
+div {
+    margin: 5%;
+}
+
+#roomId {
+    font-size: 40px;
+    margin-top: 2%;
+}
+
+h2 {
+    font-size: 30px;
+    margin: 3%;
+    font-weight: 500;
+}
+
+ul {
+    font-size: 25px;
+    list-style-type: none;
+    padding: 0;
+    margin: 3% ;
+  }
+  

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react"
 import { io } from 'socket.io-client'
 import Room from "./Room"
 import Game from "./Game"
+import './Lobbies.css'
 
 const socket = io('http://13.51.6.203', {
   path: '/socket.io',
@@ -76,7 +77,7 @@ function Lobbies() {
   return view === 'lobby' ? (
     <>
       <div>
-        <h1>Create Room</h1>
+        <h2 className="lobbyHeadline">Create Room</h2>
         <input
           type="text"
           placeholder="Enter Lobby ID to create"
@@ -86,8 +87,9 @@ function Lobbies() {
         />
         <button onClick={createLobby} id="createLobbyButton">Create Lobby</button>
       </div>
+      <hr />
       <div>
-        <h1>Join Room</h1>
+        <h2 className="lobbyHeadline">Join Room</h2>
         <input
           type="text"
           placeholder="Enter Lobby ID to join"

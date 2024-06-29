@@ -22,8 +22,8 @@ try {
     console.error(err);
 }
 
-let db = client.db("employees");
+let db = client.db("SkillIssue");
 
 export default db;
 
-//test comment to try to ignore annoying .idea folder
+//test comment to try to ignore annoying .idea folder   

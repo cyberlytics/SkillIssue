@@ -29,6 +29,11 @@ const Aim = ({ socket, lobbyId }) => {
             setGameStarted(false);
         };
 
+        function scrollToMap() {
+            const mapElement = document.querySelector('.map');
+            mapElement.scrollIntoView({ behavior: 'auto', block: 'center' });
+        }
+
         socket.on('giveWin', handleGiveWin);
 
         let countdownStartTime = Date.now();
@@ -43,6 +48,7 @@ const Aim = ({ socket, lobbyId }) => {
                 requestAnimationFrame(countdownAnimation);
             } else {
                 setGameStarted(true);
+                scrollToMap();
                 setStartTime(Date.now());
             }
         };
