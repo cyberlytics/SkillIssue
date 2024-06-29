@@ -4,8 +4,8 @@
   font-weight: 400;
 
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color: rgb(235,237,224);
+  background-color: rgb(12,19,28);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -24,7 +24,6 @@ a:hover {
 
 body {
   margin: 0;
-  display: flex;
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
@@ -35,24 +34,23 @@ h1 {
   line-height: 1.1;
 }
 
+hr {
+  border: 1px solid rgb(235,237,224);
+  width: 80%;
+}
+
 button {
-  border-radius: 8px;
+  width: 41%;
+  font-size: 20px;
+  padding: 5px 0px;
+  border-radius: 10px;
   border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
   font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
+  background-color: rgba(12,16,27,255);
+  color: rgb(235,237,224);
+  border-color: rgb(235,237,224);
 }
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
+
 
 @media (prefers-color-scheme: light) {
   :root {
