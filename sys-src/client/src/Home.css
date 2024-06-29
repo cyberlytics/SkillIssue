@@ -1,0 +1,27 @@
+/* HomePage.css */
+div {
+    margin: 10px 0;
+  }
+  
+  label {
+    display: inline-block;
+    width: 120px;
+  }
+  
+  input[type="text"], input[type="color"] {
+    padding: 5px;
+  }
+  
+  button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background-color: #45a049;
+  }
+  
