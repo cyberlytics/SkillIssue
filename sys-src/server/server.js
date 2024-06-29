@@ -15,4 +15,12 @@ const io = new Server(server, {
 setupSocket(io);
 
 const PORT = process.env.PORT || 5050;
-server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+app.use(cors());
+app.use(express.json());
+app.use("/record", records);
+
+// start the Express server
+app.listen(PORT, () => {
+    console.log(`Server listening at http://localhost:${PORT}`);
+});
