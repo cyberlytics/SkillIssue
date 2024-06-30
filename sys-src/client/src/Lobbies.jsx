@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react"
 import { io } from 'socket.io-client'
+import { getAllUsers } from '../axios_api/api';
 import Room from "./Room"
 import Game from "./Game"
 import './Lobbies.css'
@@ -31,6 +32,14 @@ function Lobbies() {
     }
   };
 
+  const showRankings = async () => {
+    try {
+      const Users = await getAllUsers();
+      console.log("Getting users", Users)
+    } catch (error) {
+      console.log("Error:", error)
+    }
+  }
   useEffect(() => {
 
     socket.on('connect', () => {
@@ -74,6 +83,7 @@ function Lobbies() {
   return view === 'lobby' ? (
     <>
       <div>
+        <button onClick={showRankings}>Ranking</button>
         <h2 className="lobbyHeadline">Create Room</h2>
         <input
           type="text"
