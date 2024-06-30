@@ -1,6 +1,7 @@
 const setupSocket = (io) => {
   const lobbies = {};
   const lobbyPatterns = {};
+  var gameState = {};
 
   const updateClients = (lobbyId) => {
     if (lobbies[lobbyId]) {
@@ -10,9 +11,9 @@ const setupSocket = (io) => {
   };
 
   const startGame = (lobbyId, targetSize) => {
-    const gameState = { status: 'started', players: lobbies[lobbyId], targetSize };
+    gameState = { status: 'started', players: lobbies[lobbyId], targetSize };
     io.to(lobbyId).emit('gameState', gameState);
-    console.log('Emitting gameState with target size:', targetSize);
+    return gameState;
   };
 
   const generateRandomPositions = (maxTargetCount) => {
@@ -65,9 +66,9 @@ const setupSocket = (io) => {
       io.to(lobbyId).emit('setPattern', lobbyPatterns[lobbyId]);
     });
 
-    socket.on('getTargetSize', (lobbyId, targetSize) => {
-      io.to(lobbyId).emit('setTargetSize', targetSize);
-    });
+    socket.on('getGameState', (lobbyId) => {
+      io.to(lobbyId).emit('setGameState', gameState);
+    })
 
     socket.on('startGame', ({ lobbyId, targetSize }) => {
       if (lobbies[lobbyId] && lobbies[lobbyId].length === 2) {

@@ -22,13 +22,16 @@ const Aim = ({ socket, lobbyId }) => {
         };
 
         const handleGameState = (gameState) => {
-            console.log('Received target size gameState:', gameState.targetSizetargetSize);
+            console.log('Received target size gameState:', gameState.targetSize);
             setTargetSize(gameState.targetSize);
         };
 
         socket.on('setPattern', handleSetPattern);
         socket.emit('getPattern', lobbyId);
-        socket.on('gameState', handleGameState);
+
+
+        socket.on('setGameState', handleGameState);
+        socket.emit('getGameState', lobbyId);
 
 
         const handleGiveWin = (winnerId) => {
@@ -65,6 +68,7 @@ const Aim = ({ socket, lobbyId }) => {
 
         return () => {
             socket.off('setPattern', handleSetPattern);
+            socket.off('gameState', handleGameState);
             socket.off('giveWin', handleGiveWin);
         };
     }, [socket, lobbyId]);
