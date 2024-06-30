@@ -5,10 +5,7 @@ import Room from "./Room"
 import Game from "./Game"
 import './Lobbies.css'
 
-const socket = io('http://13.51.6.203', {
-  path: '/socket.io',
-  transports: ['websocket', 'polling']
-});
+const socket = io("http://localhost:5050");
 
 function Lobbies() {
 
