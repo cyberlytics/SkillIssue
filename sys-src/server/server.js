@@ -5,7 +5,7 @@ import setupSocket from './socketManager.js';
 import cors from "cors";
 import records from "./routes/record.js";
 
-const PORT = process.env.PORT || 5050;
+const PORT = process.env.NODE_ENV === 'production' ? (process.env.PORT || 80) : 5050;
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -23,7 +23,4 @@ const io = new Server(server, {
 setupSocket(io);
   
 
-// start the Express server
-server.listen(PORT, () => {
-    console.log(`Server listening at http://localhost:${PORT}`);
-});
+server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
