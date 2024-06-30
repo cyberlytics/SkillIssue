@@ -57,7 +57,6 @@ router.post("/users", async(req, res) =>{
 
     try {   // let user=..., um keine falschen Attribute für user zu speichern
         let new_user =  new User({
-
             alias: req.body.alias,
             region: req.body.region,
             ip: req.body.ip,
@@ -67,11 +66,11 @@ router.post("/users", async(req, res) =>{
     db.collection("users")
         .insertOne(new_user)
         .then(result => {
-            res.status(201).send(result)
+            res.status(201).send(result.ops[0])
         })
-        .catch(err =>{
+        .catch((err) =>{
             res.status(500).send("Could not create a new Document")
-        })} 
+        })}     
         catch (err) {
             console.error(err);
             res.status(500).send("Error adding record");

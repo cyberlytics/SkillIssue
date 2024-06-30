@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
 import { createUser } from '../axios_api/api';
 import './Home.css';
+import { useNavigate } from 'react-router-dom';
 
-const HomePage = () => {
+const Home = () => {
   const [alias, setAlias] = useState('');
   const [color, setColor] = useState('#000000');
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     const userData = {
       alias,
-      color,
-      ip_address: '127.0.0.1', // Placeholder, replace with actual IP address if needed
-      token: 'some-token',     // Placeholder, replace with actual token if needed
-      region: 'some-region',   // Placeholder, replace with actual region if needed
+      region: "Europe",
+      ip: '127.0.0.1', // Placeholder, replace with actual IP address if needed
+      color,   // Placeholder, replace with actual region if needed
     };
 
     try {
@@ -23,6 +24,8 @@ const HomePage = () => {
     } catch (error) {
       console.error('Error creating user:', error);
     }
+
+    navigate('/lobbies')
   };
 
   return (
@@ -54,4 +57,4 @@ const HomePage = () => {
   );
 };
 
-export default HomePage;
+export default Home;
