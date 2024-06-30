@@ -1,3 +1,4 @@
+// Erste Seite / Home für die Erstellung eines Users
 import React, { useState } from 'react';
 import { createUser } from '../axios_api/api';
 import './Home.css';
@@ -13,9 +14,9 @@ const Home = () => {
 
     const userData = {
       alias,
-      region: "Europe",
-      ip: '127.0.0.1', // Placeholder, replace with actual IP address if needed
-      color,   // Placeholder, replace with actual region if needed
+      region: "Europe", // PLatzhalter für zukünftige Pläne mit Region Filter des Ranking Leaderboards
+      ip: '127.0.0.1', // Platzhalter, falls wir Token/Ip später realisieren wollen
+      color,
     };
 
     try {

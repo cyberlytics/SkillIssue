@@ -1,5 +1,4 @@
-// src/axiosInstance.js
-
+// KonfigurationsDatei für Instanz von Axios
 import axios from 'axios';
 
 const axiosInstance = axios.create({
