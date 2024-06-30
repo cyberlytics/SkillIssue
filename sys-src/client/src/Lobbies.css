@@ -32,3 +32,31 @@ button {
   button:focus-visible {
     outline: 4px auto -webkit-focus-ring-color;
   }
+
+  .ranking-modal {
+    width: 80%;
+    background-color: rgb(12,19,28);
+  }
+
+  .usersContainer{
+    margin-bottom: 5vh;
+  }
+
+  .userRanking {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    font-size: 1.2em;
+  }
+
+  .usersContainer > :first-child > :first-child {
+    color: rgb(181, 148, 29);
+  }
+
+  .usersContainer > :nth-child(2) > :first-child {
+    color: rgb(205, 205, 205);
+  }
+
+  .usersContainer > :nth-child(3) > :first-child {
+    color: rgb(120, 74, 33);
+  }

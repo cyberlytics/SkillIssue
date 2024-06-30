@@ -3,7 +3,7 @@
 import axios from 'axios';
 
 const axiosInstance = axios.create({
-  baseURL: 'http://13.51.6.203/api',
+  baseURL: 'http://localhost:5050/record',
   headers: {
     'Content-Type': 'application/json',
   },
