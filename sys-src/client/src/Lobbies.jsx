@@ -1,10 +1,14 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useState, useRef } from "react"
 import { io } from 'socket.io-client'
+import { getAllRanks, getAllUsers } from '../axios_api/api';
 import Room from "./Room"
 import Game from "./Game"
 import './Lobbies.css'
 
-const socket = io('http://localhost:5050')
+const socket = io('http://13.51.6.203', {
+  path: '/socket.io',
+  transports: ['websocket', 'polling']
+});
 
 function Lobbies() {
 
@@ -12,6 +16,8 @@ function Lobbies() {
   const [createLobbyId, setCreateLobbyId] = useState(""); // State to hold the lobby ID to be created
   const [joinLobbyId, setJoinLobbyId] = useState(""); // State to hold the lobby ID to join
   const [currentLobbyId, setCurrentLobbyId] = useState(""); // State to hold the current Id
+  const [rankings, setRankings] = useState([]); // State to hold the fetched users
+  const modalRef = useRef(null); //Reference to track the modals visibility
 
   // Function to create a lobby with a specified ID
   const createLobby = () => {
@@ -28,6 +34,30 @@ function Lobbies() {
       socket.emit('joinLobby', joinLobbyId);
     } else {
       console.log('Please enter a lobby ID to join');
+    }
+  };
+
+  const showRankings = async () => {
+    try {
+      const [ranksData, usersData] = await Promise.all([getAllRanks(), getAllUsers()]);
+
+      // Create a map of user IDs to user details
+      const usersMap = new Map(usersData.map(user => [user._id, user]));
+
+      // Combine rankings with user details
+      const combinedData = ranksData.map(rank => ({
+        _id: rank._id,
+        place: rank.place,
+        region: rank.users_region,
+        games: rank.games,
+        winrate: rank.winrate,
+        alias: usersMap.get(rank.users_id)?.alias || 'Unknown'
+      }));
+
+      setRankings(combinedData);
+      modalRef.current.showModal();
+    } catch (error) {
+      console.error('Error fetching data:', error);
     }
   };
 
@@ -74,6 +104,22 @@ function Lobbies() {
   return view === 'lobby' ? (
     <>
       <div>
+        <button onClick={showRankings}>Ranking</button>
+        <dialog ref={modalRef} className="ranking-modal">
+          <h2>Ranking</h2>
+          <div className="usersContainer">
+            {rankings.map(user => (
+              <div key={user._id} className="userRanking">
+                <span>{user.place}</span>
+                <span>{user.alias}</span>
+                <span>{user.region}</span>
+                <span>{user.games}</span>
+                <span>{user.winrate}</span>
+              </div>
+            ))}
+          </div>
+          <button onClick={() => modalRef.current.close()}>Close</button>
+        </dialog>
         <h2 className="lobbyHeadline">Create Room</h2>
         <input
           type="text"

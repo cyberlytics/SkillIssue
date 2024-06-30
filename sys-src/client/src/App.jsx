@@ -13,14 +13,14 @@ function App() {
   return (
     <Router>
       <div className='wrapper'>
-      <img className='logo' src={skillLogo} alt="" />
-      <h1 className='headline'>Skill issue</h1>
-      <hr />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/lobbies" element={<Lobbies />} />
-      </Routes>
-      
+        <img className='logo' src={skillLogo} alt="" />
+        <h1 className='headline'>Skill Issue</h1>
+        <hr />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/lobbies" element={<Lobbies />} />
+        </Routes>
+
       </div>
     </Router>
   );
