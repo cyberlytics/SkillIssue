@@ -13,6 +13,7 @@ const Aim = ({ socket, lobbyId }) => {
     const [gameStarted, setGameStarted] = useState(false);
     const [totalClicks, setTotalClicks] = useState(0);
     const [hits, setHits] = useState(0);
+    const [targetSize, setTargetSize] = useState(30);
 
     useEffect(() => {
         const handleSetPattern = (positionsServer) => {
@@ -20,8 +21,15 @@ const Aim = ({ socket, lobbyId }) => {
             setNumbers({ ...positionsServer[0], counter: 0 });
         };
 
+        const handleGameState = (gameState) => {
+            console.log('Received target size gameState:', gameState.targetSizetargetSize);
+            setTargetSize(gameState.targetSize);
+        };
+
         socket.on('setPattern', handleSetPattern);
         socket.emit('getPattern', lobbyId);
+        socket.on('gameState', handleGameState);
+
 
         const handleGiveWin = (winnerId) => {
             setWinner(winnerId);
@@ -95,7 +103,7 @@ const Aim = ({ socket, lobbyId }) => {
     const sendWin = () => {
         console.log('Emitting sendWinner event');
         socket.emit('sendWinner', lobbyId, socket.id);
-    }
+    };
 
     const accuracy = totalClicks > 0 ? ((hits / totalClicks) * 100).toFixed(2) : 0;
 
@@ -120,7 +128,9 @@ const Aim = ({ socket, lobbyId }) => {
                             left: `${numbers.number1}px`,
                             top: `${numbers.number2}px`,
                             position: 'relative',
-                            display: numbers.counter >= maxTargetCount ? 'none' : 'block'
+                            display: numbers.counter >= maxTargetCount ? 'none' : 'block',
+                            width: `${targetSize}px`,
+                            height: `${targetSize}px`,
                         }}
                         onClick={numbers.counter < maxTargetCount ? handleClick : null}
                     ></div>

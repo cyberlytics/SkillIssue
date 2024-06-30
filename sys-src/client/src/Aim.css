@@ -15,8 +15,6 @@
 }
 
 .target {
-    width: 30px;
-    height: 30px;
     background: radial-gradient(circle at 30% 30%, #ffdddd, #cc0000);
     border-radius: 50%;
     border: 1px solid gray;
