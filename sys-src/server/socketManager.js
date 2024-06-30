@@ -1,6 +1,7 @@
 const setupSocket = (io) => {
   const lobbies = {};
   const lobbyPatterns = {};
+  var gameState = {};
 
   const updateClients = (lobbyId) => {
     if (lobbies[lobbyId]) {
@@ -9,12 +10,11 @@ const setupSocket = (io) => {
     }
   };
 
-  const startGame = (lobbyId) => {
-    const gameState = { status: 'started', players: lobbies[lobbyId] };
+  const startGame = (lobbyId, targetSize) => {
+    gameState = { status: 'started', players: lobbies[lobbyId], targetSize };
     io.to(lobbyId).emit('gameState', gameState);
+    return gameState;
   };
-
-
 
   const generateRandomPositions = (maxTargetCount) => {
     const positions = [];
@@ -63,17 +63,21 @@ const setupSocket = (io) => {
     });
 
     socket.on('getPattern', (lobbyId) => {
-        io.to(lobbyId).emit('setPattern', lobbyPatterns[lobbyId]);
+      io.to(lobbyId).emit('setPattern', lobbyPatterns[lobbyId]);
     });
 
-    socket.on('startGame', (lobbyId) => {
+    socket.on('getGameState', (lobbyId) => {
+      io.to(lobbyId).emit('setGameState', gameState);
+    })
+
+    socket.on('startGame', ({ lobbyId, targetSize }) => {
       if (lobbies[lobbyId] && lobbies[lobbyId].length === 2) {
         if (!lobbyPatterns[lobbyId]) {
           const positions = generateRandomPositions(10);
           lobbyPatterns[lobbyId] = positions;
         }
-        startGame(lobbyId);
-        console.log('Game started')
+        startGame(lobbyId, targetSize);
+        console.log('Game started with target size:', targetSize);
       } else {
         console.log(`Cannot start game in lobby ${lobbyId} - not exactly 2 players`);
       }
@@ -100,7 +104,7 @@ const setupSocket = (io) => {
     socket.on('sendWinner', (lobbyId, socketId) => {
       io.to(lobbyId).emit('giveWin', socketId);
       console.log(` ${socketId} won`);
-    })
+    });
   });
 };
 
