@@ -6,7 +6,6 @@ import Ranking from '../schemas/ranking.js';
 
 let mongoServer;
 
-jest.setTimeout(30000); // Increase Jest timeout to 30 seconds
 
 beforeAll(async () => {
   mongoServer = await MongoMemoryServer.create();

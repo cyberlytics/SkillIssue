@@ -2,7 +2,7 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../server'; // Import app from server.js
-import User from '../schemas/user'; // Assuming this is your Mongoose model
+import User from '../schemas/user';
 import Ranking from '../schemas/ranking';
 import History from '../schemas/personal_history';
 
