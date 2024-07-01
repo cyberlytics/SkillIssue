@@ -13,7 +13,7 @@
 \cstechrepAuthorListBib{Fabian Heindl and Paul Brand and Daniel Reichert and Christoph P. Neumann}
 
 % Capitalization: https://capitalizemytitle.com/style/Chicago/
-\cstechrepTitleTex{FancyName: A MERN-based Cloud Application for Incidence Figures and Vaccination Progress}
+\cstechrepTitleTex{SkillIssue: A MERN-based Cloud Application for Displaying True Skill With Your Friends}
  % IF you need manual linebreaks in the titel, then clone the title without linebreaks for BibTeX:
 \cstechrepTitleBib{{\cstechrepTitleTex}}
 
@@ -25,7 +25,7 @@
 \cstechrepSeries{Technical Reports}
 %\cstechrepSeries{Technische Berichte} % DE
 \cstechrepYear{2024}
-\cstechrepMonth{6}
+\cstechrepMonth{7}
 \cstechrepNumber{CL-\cstechrepYear{}-42}
 \cstechrepLang{english}  % en-US
 %\cstechrepLang{ngerman} % DE
@@ -119,79 +119,170 @@
 \maketitle
 
 \begin{abstract}
-SkillIssue is an online multiplayer game designed to enhance your waiting time by engaging with friends in real time. Central to the game is a lobby system that allows for private lobbies, ensuring an exclusive gaming experience. The game includes an aim trainer-inspired mode, catering to those who want to sharpen their skills, and a simple, arcade-like user system for easy access and playability. Our primary objectives were to ensure seamless real-time connectivity between players and to maintain the application's simplicity.The project leverages the MERN stack—MongoDB, Express.js, React, and Node.js—offering a robust and scalable foundation. Communication between the frontend and backend is facilitated through RESTful APIs, while Socket.IO manages real-time interactions via WebSockets. This architecture allows us to deliver a responsive and interactive user experience, crucial for an engaging multiplayer game.
+SkillIssue is an online multiplayer game designed to enhance your waiting time by engaging with friends in real time. Central to the game is a lobby system that allows for private lobbies, ensuring an exclusive gaming experience. The game includes an aim trainer-inspired mode, catering to those who want to sharpen their skills, and a simple, arcade-like user system for easy access and playability. Our primary objectives were to ensure seamless real-time connectivity between players and to maintain the application's simplicity. The project leverages the MERN stack—MongoDB \cite{mongodb}, Express.js \cite{express}, React \cite{react}, and Node.js \cite{node} —offering a robust and scalable foundation. Communication between the frontend and backend is facilitated through RESTful APIs \cite{restful}, while Socket.IO \cite{socketio} manages real-time interactions via WebSockets \cite{websocket-whatwg}. The arcade-like approach with simple aliases as users with no registration enhances the simplicity and casual gaming experience. A global ranking system creates a competitive environment. This architecture allows us to deliver a responsive and interactive user experience, crucial for an engaging multiplayer game.
 \end{abstract}
 
 % A list of IEEE Computer Society appoved keywords can be obtained at
 % http://www.computer.org/mc/keywords/keywords.htm
 \begin{IEEEkeywords}
-MERN, Web application, Lobbysystem, Game, Ranking
+MERN, Web application, Lobby system, Game, Ranking
 \end{IEEEkeywords}
 
 \section{Introduction}
 
-The cs-techrep formatting is adopted both from \textsmaller{IEEE} \cite{ieee2018formattingrules} and \textsmaller{IARIA} \cite{iaria2014formattingrules} styles.
-The cs-techrep \LaTeX\ class is based on \textsmaller{IEEE}tran class \cite{ieee2015howto}.
-In addition, be aware of the supplementary \textsmaller{IARIA} editorial rules \cite{iaria2009editorialrules} \faWarning{} that provide a beginner-friendly set of further advices.
-It is recommended to use a grammar tool, e.\,g., the LanguageTool \cite{languagetool} browser plugin in combination with Overleaf \cite{overleaf}.
+The project aims to create an engaging game where two players compete to click on randomly appearing targets within a set duration. Built using React for the frontend and Socket.IO for real-time communication, the game ensures a seamless and synchronized experience for both players.
+\newline
+The MVP of this Project focuses on delivering a functional and enjoyable multiplayer game with the following key features:
+\begin{itemize}
+    \item \textbf{User Interface:} A clean and intuitive UI that allows players to easily join lobbies and start games.
+    \item \textbf{Real-Time Multiplayer:} Real-time interaction between players using Socket.IO to ensure a smooth and competitive gameplay experience.
+    \item \textbf{Random Target Generation:} Random generation of target positions to provide a dynamic and challenging environment.
+    \item \textbf{Score Tracking:} Real-time score tracking and display to keep players informed of their performance.
+    \item \textbf{Game End and Winner Declaration:} A clear end condition and winner declaration to provide closure and encourage replayability.
+    \item \textbf{Ranking:} a view that displays the placements of the users.
+\end{itemize}
 
-The pipe symbol \textquote{\textbar{}} in the headings represents alternatives. Choose one and remove the others. The selectively provided quoted terms are special German alternatives.
-
-The problem statement needs to be written from perspective of a subject-matter expert (\textquote{Fachkonzept}). Like an elevator pitch / mission statement \faWarning{}. NOT from a technical perspective.
+By adhering to the MVP principles, the project ensures that the core gameplay mechanics are robust and enjoyable, setting the foundation for future enhancements and features.
+\newline
+A comparable 1 vs. 1 online game with a simple lobby system would be chess.com \cite{chess}. We have taken the simplicity and short time until games can be started as a model here. There are countless predecessors for our mini-games, which are later played in pairs. For our Aimtrainer, you may remember the game AimTrainer.IO \cite{aimtrainer.io}.
 
 \section{Architecture diagram}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{BCN Architekturdiagramm.drawio(3).png}
-    \caption{Architecture diagram for Skill Issue}
+    \includegraphics[width=0.8\linewidth]{Architekturdiagramm.drawio.png}
+    \caption{Architecture diagram for SkillIssue}
     \label{Architecture diagram}
 \end{figure}
+We decided to use the MERN Stack for this project. React is a solid choice for our simple game logic. MongoDB is also frequently used in full stack applications and allows scalability. The architecture of the project is divided into Client, Server and Database.
 
 \section{Frontend}
+\subsection{Components}
 The frontend is built using React, and it leverages Socket.IO for real-time communication between the players. The frontend of the project is organized into several key components, each with a specific responsibility. Below is a detailed explanation of each component: 
 \newline
+\subsubsection{Home}
+The Home view is the first component that gets displayed. It serves as a quick and simple login for our aliases.
+Key Responsibilities of the Home component:
+\begin{itemize}
+    \item Players can input their alias.
+    \item Players can choose their favorite color.
+    \item This data will be saved in the database.
+\end{itemize}
+
+\subsubsection{Lobbies}
+The Lobbies component is responsible for managing the interactions related to creating and joining game lobbies.
+\newline
+Key Responsibilities:
+\begin{itemize}
+    \item Creating a private lobby with a lobby ID.
+    \item Joining a lobby using the lobby ID of a already created lobby.
+    \item Displays global ranking. The top 3 users are highlighted with special colors.
+\end{itemize}
+\subsubsection{Room}
+The Room component works as a waiting room before starting the game.
+\newline
+Key Responsibilities:
+\begin{itemize}
+    \item Displaying the room ID.
+    \item Displaying the users in the current room.
+    \item Players can select the targets size for the targets that appear in the Aim component.
+    \item The game can be started when 2 players are in the room.
+\end{itemize}
+
+\subsubsection{Aim}
 The Aim component is the core of the game. It manages the state of the game, including the positions of the targets, the accuracy, the game timer, and the players' scores.
 \newline
 Key Responsibilities:
 \begin{itemize}
     \item When the game is started the server sends an Array with the target’s positions to each player so both players have the same pattern.
-    \item When start game is pressed a 5s countdown is started and when the countdown ends the game starts. This is so both players start at the same time
-    \item After a player clicks on a target it disappears and spawns at a new position. The Counter goes up.
+    \item When start game is pressed a 5s countdown is started and when the countdown ends the game starts. This is so both players start at the same time.
+    \item After a player clicks on a target it disappears and spawns at a new position. The hit counter goes up.
     \item When the first player clicked on all targets he won the game. The ID of that player is sent to the server and then shown on both screens. The player that lost is no longer able to finish his game.
-    \item There is a counter on the top right that shows the accuracy of the player. It calculates a percentage of clicks that where on a target.
+    \item There is a counter on the top right that shows the accuracy of the player. It calculates a percentage of clicks that hit a target.
 \end{itemize}
+\subsubsection{Timer}
 The Timer component is responsible for displaying the game timer. It starts when the game starts and stops when the game ends.
 \newline
 Key Responsibilities:
 \begin{itemize}
-    \item Starts and stops the timer based on the props.
+    \item Starts and stops the timer.
     \item Displays the elapsed time in minutes, seconds, and milliseconds.
 \end{itemize}
 
-The project uses Jest and React Testing Library for testing. The tests cover rendering, interaction, and integration of components.
+\subsection{Testing}
+The project uses Jest \cite{jest} and React Testing Library \cite{reacttestinglibrary} for testing. The tests cover rendering, interaction, and integration of components.
 \newline
+\subsubsection{Home}
+Test for the Home component.
+\newline
+Key tests:
+\begin{itemize}
+    \item \textbf{renders initial home view:} Ensures that the initial render of the Home component displays all the expected elements.
+    \item \textbf{inputs text in the alias field:} To verify that the user can input text into the alias field.
+    \item  \textbf{changes the color input:} To ensure the color input field updates its value correctly.
+    \item \textbf{submits the form and navigates to lobbies:} To test the form submission flow, ensuring the API call is made and the navigation occurs on success.
+    \item \textbf{handles error on form submission:} To verify that errors during form submission are handled gracefully.
+\end{itemize}
+\subsubsection{Lobbies}
+Test for the Lobbies component.
+\newline
+Key tests:
+\begin{itemize}
+    \item \textbf{renders initial lobby view:} To verify that the initial rendering of the lobbies component displays the Create Room and Join Room section.
+    \item \textbf{creates a lobby and transitions to room view:} To ensure that creating a lobby transitions the view from the lobby to the room.
+    \item  \textbf{joins a lobby and transitions to room view:} To ensure that joining a lobby transitions the view from the lobby to the room.
+    \item \textbf{transitions to game view when game starts:} To ensure that the view transitions to the game when the game state is updated to started.
+    \item \textbf{fetches and displays rankings:} To verify that rankings are fetched and displayed correctly when the ranking button is clicked.
+\end{itemize}
+\subsubsection{Room}
+Test for the Room component.
+\newline
+Key tests:
+\begin{itemize}
+    \item \textbf{renders initial room view:} To verify that the initial rendering of the Room component displays the room information and the list of connected clients.
+    \item \textbf{updates client list:} To ensure that the component correctly updates and displays the list of connected clients when it receives an update from the server.
+    \item  \textbf{changes target size:} To verify that the target size input field updates the component state correctly when the user changes its value.
+    \item \textbf{starts game with two clients:} To ensure that the game starts correctly when there are two clients in the room and the start game button is clicked.
+\end{itemize}
+\subsubsection{Aim}
 Tests for the Aim component to ensure it behaves as expected.
 \newline
 Key tests:
 \begin{itemize}
-    \item renders initial countdown and then starts the game: Ensures the countdown is displayed and the game starts correctly.
-    \item increments totalClicks and hits on target click: Verifies that clicking the target increments the hit counter.
-    \item increments totalClicks on map click: Verifies that clicking the map (non-target area) increments the total click counter.
-    \item sends winner on completing the game: Ensures the sendWinner event is emitted when the game completes.
-    \item displays winner message when the game ends: Ensures the winner message is displayed correctly.
+    \item \textbf{renders initial countdown and then starts the game:} Ensures the countdown is displayed and the game starts correctly.
+    \item \textbf{increments totalClicks and hits on target click:} Verifies that clicking the target increments the hit counter.
+    \item \textbf{increments totalClicks on map click:} Verifies that clicking the map (non-target area) increments the total click counter.
+    \item \textbf{sends winner on completing the game:} Ensures the sendWinner event is emitted when the game completes.
+    \item \textbf{displays winner message when the game ends:} Ensures the winner message is displayed correctly.
 \end{itemize}
 
 \section{Backend} % \textbar{} \textquote{Architekturziele}}
 The backend uses an Express.js server and ES6 as the programming language. It consists of the following components:
 
 \subsection{Database Connection:}
-The connection to the database is handled in /db/connection.js. MongoDB library is used for the connection instead of Mongoose.
+The database connection, managed in /db/connection.js, establishes a link between the Express.js server and MongoDB. This connection is foundational, enabling the backend to store and retrieve data efficiently.
 
 \subsection{Database Schemas:}
-The schemas for the various collections are defined in /models/. All four collections are included therein.
+Located in /models/, the database schemas define the structure of collections such as users, rankings, personal histories, and game settings. These schemas ensure consistency and integrity of data stored in MongoDB, enforcing rules on how data should be formatted and stored.
 
 \subsection{Routes:}
-The routes for the endpoints can be accessed under /routes/record.js. All endpoints are defined here and visually separated with comments.
+Contained in /routes/record.js, the routes define endpoints for various operations. Each set of APIs serves a specific purpose:
+\begin{itemize}
+    \item The user APIs provide endpoints for managing user data. GET /users retrieves all users sorted by alias. GET /users/:id fetches a user by ID. POST /users creates a new user with alias, region, IP, and optional color. DELETE /users/:id deletes a user by ID. PATCH /users/:id updates alias or color. Error handling includes responses for invalid IDs or failed operations, ensuring robust user management capabilities.
+    \end{itemize}
+\begin{itemize}    
+    \item The ranks APIs manage player rankings. GET /ranks retrieves all rankings sorted by place, and GET /ranks/:users\_id fetches a player's ranking by their user ID. POST /ranks creates new rankings with user ID, region, place, games, wins, and win rate. PATCH /ranks/:id updates rankings with fields like user ID, region, games, wins, and win rate, and DELETE /ranks/:id deletes rankings by their ID.
+    \end{itemize}
+\begin{itemize}    
+    \item The history APIs include endpoints for managing personal game histories. GET /history/:users\_id retrieves all game histories for a user by ID, while GET /history/:users\_id/:settings\_id fetches histories specific to a user and game settings ID. POST /history creates new game histories with user ID, settings ID, accuracy, time, and date. DELETE /history/:id deletes a game history entry by its ID.
+    \end{itemize}
+\begin{itemize}    
+    \item The settings API provides endpoints for managing game settings. GET /settings/:id retrieves game settings by ID.
+\end{itemize}
+
+
+
+\subsection{Testing:}
+In this project, we implemented comprehensive testing of the backend using Jest and MongoDB Memory Server to ensure robust and reliable functionality of our user schema. Our test setup includes creating an in-memory MongoDB instance using Mongo-Memory-Server, which allows for isolated and efficient testing without affecting the actual database. Before all tests, we connect to this in-memory server, and after all tests, we disconnect and stop the server to clean up.These tests provide confidence in the integrity and validation mechanisms of our backend, ensuring that only valid data is stored in the database.
 
 \section{Database}
 Due to scalability reasons, this project utilizes a NoSQL database MongoDB for data storage. By leveraging the cloud-based service MongoDB Atlas, the implementation effort is drastically reduced. Local access to MongoDB Atlas is facilitated through MongoDB Compass, providing easy maintenance and management of the database infrastructure.
@@ -220,75 +311,63 @@ The users collection stores various user objects. Each user object contains an a
 
 
 \section{Websockets}
-The goal of this project is to set up a Socket.IO server and client for real-time communication and implement a robust testing framework using Mocha and Chai to ensure the reliability and functionality of the application. The Socket.IO server logic, encapsulated in the setupSocket function, manages real-time communication for a multiplayer game environment. This function sets up event listeners to handle client connections, lobby creation, lobby joining, client updates, game starting, and client disconnections.
-At the core of this logic is the lobbies object, which keeps track of all the lobbies and their respective players. Each lobby ID maps to an array of player socket IDs, allowing the server to manage players in different lobbies effectively. \newline
+The goal of this project is to set up a Socket.IO server and client for real-time communication and implement a robust testing framework using Mocha \cite{mocha} and Chai \cite{chai} to ensure the reliability and functionality of the application. The Socket.IO server logic manages real-time communication for a multiplayer game environment. At the core of this logic is the lobbies object, which keeps track of all the lobbies and their respective players. Each lobby ID maps to an array of player socket IDs, allowing the server to manage players in different lobbies effectively. \newline
 \subsection{Connection Handling}
-When a new client connects, the io.on('connection') event listener is triggered. This listener sets up various event listeners for the connected client, including creating lobbies, joining lobbies, updating clients, starting games, and handling disconnections.
+When a new client connects the following event listeners are set up:
 \begin{itemize}
-    \item Creating a Lobby: The createLobby event listener handles the creation of a new lobby. It checks if the lobby ID already exists. If not, it creates the lobby, adds the client to it, emits a lobbyCreated event to the client, and calls updateClients to update the client list in the lobby.
-\end{itemize}
-\begin{itemize}
-    \item Joining a Lobby: The joinLobby event listener allows a client to join an existing lobby. It checks if the lobby exists and is not full (max 2 players). If the conditions are met, it adds the client to the lobby, emits a lobbyJoined event to the client, and calls updateClients to refresh the client list in the lobby.
-\end{itemize}
-\begin{itemize}
-    \item Handling Disconnections: The disconnect event listener handles client disconnections. It removes the client from any lobbies they are part of, deletes the lobby if it becomes empty, and calls updateClients to update the client list for the remaining clients in the lobby.
+    \item \textbf{Creating a lobby:} It checks if the lobby ID already exists. If not, it creates the lobby, adds the client to it, emits a lobby created event to the client, and updates the client list in the lobby.
+    \item \textbf{Joining a lobby:} It checks if the lobby exists and is not full (max 2 players). If the conditions are met, it adds the client to the lobby, emits a lobby joined event to the client, and refreshes the client list in the lobby.
+    \item \textbf{Handling Disconnections:} It removes the client from any lobbies they are part of, deletes the lobby if it becomes empty, and calls updates the client list for the remaining clients in the lobby.
 \end{itemize}
 \subsection{Lobby Management}
 \begin{itemize}
-    \item Updating Clients: The updateClients function updates the list of clients in a specific lobby by emitting the updated list to all clients in that lobby. When a client joins or leaves a lobby, this function ensures that all clients in the lobby have the latest list of connected clients. It retrieves the client IDs from the Socket.IO server and emits an updateClients event to the lobby.
-\end{itemize}
-\begin{itemize}
-    \item Starting a Game: The startGame function initiates the game by emitting the game state to all clients in the specified lobby. This function is called when the startGame event is received, provided there are exactly two players in the lobby. It constructs the game state and emits a gameState event to the lobby.
+    \item \textbf{Updating clients:} It updates the list of clients in a specific lobby by emitting the updated list to all clients in that lobby. When a client joins or leaves a lobby, this function ensures that all clients in the lobby have the latest list of connected clients. It retrieves the client IDs from the Socket.IO server and emits it to the lobby.
+    \item \textbf{Create target pattern:} It generates a pattern of 10 with positions for the targets. The pattern is sent to both players.
+    \item \textbf{Starting a game:} It initiates the game by emitting the game state to all clients in the specified lobby. This function is called when the start game event is received, provided there are exactly two players in the lobby. It also sets the target size for both players.
+    \item \textbf{Declaring a winner:} If a player wins a game the server emits a event to the lobby so that both users stop playing. The winner is sent to the lobby.
 \end{itemize}
 
 \subsection{Testing}
-Insert Testing Text here
-
-\section{Architecture of FancyName \textbar{} Results \textbar{} Structural Design \textbar{}  \textquote{Bausteinsicht}}
-
-\subsection{Technology Stack \textbar{} Overall System} %\textbar{} \textquote{Gesamtsystem}}
-Provides
-(1) design decisions based on the previously defined requirements and
-(2) a visualization of the functional structure at top level including relationships (\textquote{Grobe Zerlegung}), thus, gives an overview on modules, frameworks, and middleware.
-In discussions of multi-tier architecture, layer is often used interchangeably -- and mistakenly -- for tier. They aren't the same. A \textquote{layer} refers to a functional division of the software, but a \textquote{tier} refers to a functional division of the software that runs on infrastructure separate from the other divisions. The Contacts app on your phone, for example, is a three-layer application, but a single-tier application, because all three layers run on your phone.
-
-In discussions concerning multi-tier architecture, the term \textquote{layer} is frequently misused interchangeably with \textquote{tier}, despite their distinct meanings. A layer denotes a functional partition within the software, whereas a tier signifies a functional division that operates on separate infrastructure from other divisions/tiers. For instance, the Camera app or Settings app on your phone exemplifies a three-layer application but remains a single-tier application since all three layers run on your phone.
-
-
-
-
-\subsection{Application Tier \textbar{} Backend \textbar{} \textquote{Anwendungskern}}
-\lipsum[4]
-
-\subsection{Data Tier \textbar{} Persistence}
-\lipsum[5]
-
-\subsection{Optional: Infrastructure and Deployment \textbar{} Distribution Perspective \textbar{} \textquote{Verteilungssicht}}
-Provides (1) information about configuration, exact software versions, SBOM, DevOps, Cloud, AWS, and others.
-Should add (2) security-related considerations or disclaimers.
-Could include (3) a software bill of materials (SBOM), at least for the major libraries or frameworks.
+The Socket.IO codebase was tested using established methodologies to ensure comprehensive validation. Leveraging Mocha and Chai, our automated testing framework systematically verified server-side operations and client interactions, ensuring robust handling of real-time events and data synchronization. Additionally, Selenium \cite{selenium} was used for end-to-end testing across various browsers, affirming seamless integration and functionality in diverse user environments. These testing practices not only validated the reliability and performance of our implementation but also upheld high standards of quality in delivering uninterrupted real-time communication.
 
 \section{Problems}
 \subsection{Testing Issues with Asynchronous Events}
-One significant challenge was writing tests for the game's end condition. Specifically, I had a test where the simulated player clicks on all targets to complete the game. I expected the test to correctly capture and verify the winner and lobby ID. While this functionality worked perfectly during manual gameplay, the test environment consistently returned the pattern instead of the winner.
+A significant challenge was writing tests for the game's end condition, particularly the test where the simulated player clicks on all targets to complete the game. The expectation was for the test to correctly capture and verify the winner and lobby ID. While this functionality worked perfectly during manual gameplay, the test environment consistently returned the pattern instead of the winner.
+
 \subsection{State Management and Synchronization}
 Managing and synchronizing state across multiple components and between different clients posed challenges. Ensuring that both players received the same target positions and that the game state remained consistent required careful handling of state updates and socket events. This was particularly tricky during edge cases, such as network latency or player disconnections.
+
 \subsection{Timer Accuracy and Performance}
 Implementing an accurate and performant timer for both the countdown and the game duration was more difficult than anticipated. Initial implementations suffered from performance issues and inaccuracies due to relying on setInterval and the browser's rendering cycle. Refining the timer to ensure it remained synchronized and accurate was crucial for providing a fair gameplay experience.
 
+\subsection{Deployment}
+The deployment process proved to be particularly challenging, especially given the limited experience in this practice. The initial steps, such as hosting and connecting to the EC2 instance, were relatively straightforward. However, locating the host security settings within the AWS user interface posed some difficulties. Setting up the Ubuntu server was accomplished through Termius, but the real challenges began with establishing the correct folder structure for our frontend and backend. The most significant issues emerged while configuring NginX for the MERN stack. This involved considerable trial and error to achieve the correct setup, highlighting the complexity of this stage in the deployment process.
+
+
 \section{Lessons Learned}
 \subsection{Effective Testing Strategies}
-Through the testing challenges, I learned the importance of mocking and properly simulating asynchronous events. Utilizing tools like Jest's fake timers and ensuring clean and isolated tests helped in achieving more reliable test results.
+The testing challenges highlighted the importance of mocking and properly simulating asynchronous events. Utilizing tools like Jest's fake timers and ensuring clean and isolated tests contributed to achieving more reliable test results.
+
 \subsection{Deep Dive into Socket.IO}
-Working with Socket.IO provided valuable insights into real-time web applications. I gained a thorough understanding of websocket communication, including how to handle events, manage client connections, and ensure data consistency. This knowledge will be beneficial for any future projects requiring real-time interactivity.
-\newline
-Managing state in a real-time multiplayer environment taught me advanced state management techniques. I learned how to leverage React's state and effect hooks effectively and how to synchronize state across multiple clients. This included understanding the importance of immutability and the pitfalls of direct state mutations.
+Working with Socket.IO provided valuable insights into real-time web applications, offering a thorough understanding of websocket communication, event handling, client connection management, and data consistency. This knowledge will be beneficial for any future projects requiring real-time interactivity.
+
+Managing state in a real-time multiplayer environment facilitated the learning of advanced state management techniques. Leveraging React's state and effect hooks effectively and synchronizing state across multiple clients, while understanding the importance of immutability and avoiding direct state mutations, were key takeaways.
+
 \subsection{Collaborative Development and Problem-Solving}
 Throughout the development process, collaboration and seeking help when needed proved invaluable. Engaging with the developer community, reading documentation, and learning from examples helped overcome many challenges. This project emphasized the importance of collaboration, continuous learning, and adaptability in software development.
 
+\subsection{Updating and Merging Packages}
+Difficulties in resolving package conflicts during the merging of different branches into the main branch highlighted a crucial lesson. After spending several days manually resolving these conflicts, it was realized that only the used packages needed to be committed in the package.json file. Conflicts in the package-lock.json file could have been ignored and resolved simply by running npm install. This valuable lesson will not be forgotten in future projects.
 
-\section{Conclusion and Future Work \textbar{} \\ \textquote{Fazit und Ausblick}}
-\lipsum[7]
+
+\section{Conclusion and Future Work} 
+In conclusion, this project has successfully achieved its primary goal of creating an engaging and competitive multiplayer game where two players compete to click on randomly appearing targets within a set duration. Utilizing modern web technologies such as React for the frontend and Socket.IO for real-time communication, we have delivered a seamless and synchronized experience for players. The key features, including real-time multiplayer interaction, random target generation, and game end with winner declaration, have been effectively implemented and tested, ensuring robust and enjoyable gameplay.
+
+The architecture of the project, divided into client, server, and database components, has proven to be scalable and efficient. By leveraging MongoDB Atlas for data storage, we have ensured a reliable and easily maintainable database infrastructure. The comprehensive testing framework using Jest, Mocha, Chai, and Selenium has validated the reliability and performance of the system, addressing challenges related to asynchronous events, state management, and timer accuracy.
+
+Throughout the development process, we encountered and overcame various technical challenges, gaining valuable insights into effective testing strategies, advanced state management, and real-time web application development. The collaborative efforts and continuous learning from the developer community played a crucial role in the successful completion of this project.
+
+This project lays a strong foundation for future enhancements and features, such as enhanced user profiles, advanced matchmaking algorithms, real-time analytics, expanded game settings, multiple mini-games, and community-driven content. These future directions will further improve the user experience, system capabilities, and market reach of the platform, ensuring its continued success and growth.
 
 
 % ======== References =========
