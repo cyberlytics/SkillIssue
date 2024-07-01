@@ -1,6 +1,8 @@
-export default {
+module.exports = {
   testEnvironment: 'node',
-  transform: {},
+  transform: {
+    "^.+\\.jsx?$": "babel-jest"
+  },
   moduleFileExtensions: ['js', 'mjs'],
   testMatch: ['**/mongo_tests/*.mjs', '**/?(*.)+(spec|test).[tj]s?(x)'],
 };

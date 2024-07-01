@@ -2,7 +2,7 @@
 import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema ({
-    alias: { type: String, default:"NewPlayer", required: true },
+    alias: { type: String, required: true },
     region: { type: String,enum: ["North America","South America", "Australia", "Europe", "Asia", "Africa", "Antarctica"], required: false },
     ip: { type: String, required: false },
     color: { type: String, default:"Red", required: true}
