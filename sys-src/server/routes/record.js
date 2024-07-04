@@ -66,7 +66,7 @@ router.post("/users", async(req, res) =>{
     db.collection("users")
         .insertOne(new_user)
         .then(result => {
-            res.status(201).send(result.ops[0])
+            res.status(201).send(new_user)
         })
         .catch((err) =>{
             res.status(500).send("Could not create a new Document")
@@ -211,7 +211,7 @@ router.post("/ranks", async(req, res) =>{
     db.collection("rankings")
         .insertOne(new_rank)
         .then(result => {
-            res.status(201).send(result)
+            res.status(201).send(new_rank)
         })
         .catch(err =>{
             res.status(500).send("Could not create a new Rank")
@@ -337,7 +337,7 @@ router.post("/history", async(req, res) =>{
 
     try {   
         let new_history =  new History({
-            user_id: req.body.user_id,
+            users_id: req.body.users_id,
             settings_id: req.body.settings_id,
             accuracy: req.body.accuracy,
             time: req.body.time,
@@ -373,7 +373,7 @@ router.delete("/history/:id", async(req, res) =>{
                 res.status(500).send("error: Could not find the history")
             })
         } else{
-            res.status(500).send("error: Not a valid history id")
+            res.status(500).send("error: Not a valid history id");
         }}catch(err){
             res.status(500).send("error: Could not delete the history");
         }

@@ -10,6 +10,7 @@ const client = new MongoClient(uri, {
     },
 });
 
+async function connectToDatabase() {
 try {
     // Connect the client to the server
     await client.connect();
@@ -20,7 +21,9 @@ try {
     );
 } catch(err) {
     console.error(err);
-}
+}}
+
+connectToDatabase();
 
 let db = client.db("SkillIssue");
 

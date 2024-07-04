@@ -6,7 +6,9 @@ const userSchema = new mongoose.Schema ({
     region: { type: String,enum: ["North America","South America", "Australia", "Europe", "Asia", "Africa", "Antarctica"], required: false },
     ip: { type: String, required: false },
     color: { type: String, default:"Red", required: true}
-});
+}, {
+    collection: 'users'
+  });
 
 const User = mongoose.model('User', userSchema);
 

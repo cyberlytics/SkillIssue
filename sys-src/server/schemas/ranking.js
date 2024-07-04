@@ -15,7 +15,9 @@ const rankingSchema = new mongoose.Schema ({
     wins: { type: Number, min:0, validate: { validator: function(v) { return v <= this.games;}, message: props => "#Wins müssen kleiner sein als #Games"}, required: true },
 
     winrate: { type: Number,min:0, max:100, required: true }
-});
+}, {
+    collection: 'rankings'
+  });
 
 const Ranking = mongoose.model('Ranking', rankingSchema);
 
